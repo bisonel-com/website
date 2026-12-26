@@ -27,7 +27,7 @@
   }
 
   const revealTargets = document.querySelectorAll(
-    ".section-intro, .service-block, .client-link, .incubate-link, .about-copy, .contact-panel, .preview-link, .page-hero"
+    ".section-intro, .service-block, .mbdd-block, .client-link, .incubate-link, .about-copy, .contact-panel, .preview-link, .page-hero"
   );
 
   if ("IntersectionObserver" in window) {

@@ -13,7 +13,7 @@ Plain multipage HTML, CSS, and a small amount of JavaScript. No runtime build st
 Pages:
 
 - `/` Home
-- `/services/`
+- `/services/` (includes Modernisation Strategy, MbDD book, and MbDD Tool)
 - `/clients/`
 - `/incubation/`
 - `/about/`
