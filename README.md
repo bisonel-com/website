@@ -39,3 +39,12 @@ python3 -m http.server 8080
 ```
 
 Then visit `http://localhost:8080`.
+
+## Enable GitHub Pages
+
+1. Open **Settings → Pages** on [bisonel-com/website](https://github.com/bisonel-com/website).
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Set **Branch** to `main` and **Folder** to `/ (root)`.
+4. Save. After deploy, the site is at `https://bisonel-com.github.io/website/`.
+
+No `CNAME` is included yet. When ready for the custom domain `bisonel.net`, add a `CNAME` file and DNS per GitHub Pages docs.

@@ -37,7 +37,7 @@ PAGES = {
         "dir": "incubation",
         "file": "index.html",
         "title": "Incubation | Bisonel Limited",
-        "description": "Products from the Bisonel lab: DiniPro and Prepleau.",
+        "description": "Products from the Bisonel lab: DiniPro, Prepleau, and Naixien.",
         "canonical": "https://bisonel-com.github.io/website/incubation/",
         "nav": "incubation",
         "depth": 1,
@@ -230,7 +230,7 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
           <li>
             <a class="preview-link" href="incubation/">
               <span class="preview-name">Incubation</span>
-              <span class="preview-copy">Products from the Bisonel lab, including DiniPro and Prepleau.</span>
+              <span class="preview-copy">Products from the Bisonel lab, including DiniPro, Prepleau, and Naixien.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -341,7 +341,7 @@ INCUBATION_BODY = """    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Incubation</p>
         <h1>Products from the Bisonel lab</h1>
-        <p class="page-lede">Ventures incubated under Bisonel, spanning professional tools and product experiments.</p>
+        <p class="page-lede">Ventures incubated under Bisonel, spanning professional tools and opportunity networks.</p>
       </div>
     </section>
 
@@ -357,6 +357,13 @@ INCUBATION_BODY = """    <section class="page-hero">
           <li>
             <a class="incubate-link" href="https://prepleau.com/" target="_blank" rel="noopener noreferrer">
               <span class="incubate-name">Prepleau</span>
+              <span class="incubate-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="incubate-link" href="https://naixien.com" target="_blank" rel="noopener noreferrer">
+              <span class="incubate-name">Naixien</span>
+              <span class="incubate-note">The African Business Opportunity Network</span>
               <span class="incubate-arrow" aria-hidden="true">→</span>
             </a>
           </li>
