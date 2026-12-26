@@ -9,8 +9,8 @@ PAGES = {
     "home": {
         "dir": "",
         "file": "index.html",
-        "title": "Bisonel Limited | Software consulting, fractional CTO, and AI",
-        "description": "Bisonel Limited provides software consulting, fractional CTO leadership, and AI architecture, product, and delivery. Registered in the United Kingdom and Nigeria.",
+        "title": "Bisonel Limited | Software consulting, fractional CTO, AI, and modernisation",
+        "description": "Bisonel Limited provides software consulting, fractional CTO leadership, AI architecture, product and delivery, and modernisation strategy. Registered in the United Kingdom and Nigeria.",
         "canonical": "https://bisonel-com.github.io/website/",
         "nav": "home",
         "depth": 0,
@@ -19,7 +19,7 @@ PAGES = {
         "dir": "services",
         "file": "index.html",
         "title": "Services | Bisonel Limited",
-        "description": "Software consulting, fractional CTO, and AI architecture, product, and delivery from Bisonel Limited.",
+        "description": "Software consulting, fractional CTO, AI, and modernisation strategy from Bisonel Limited, including the MbDD book and Mode and Innovation Tax Tool.",
         "canonical": "https://bisonel-com.github.io/website/services/",
         "nav": "services",
         "depth": 1,
@@ -37,7 +37,7 @@ PAGES = {
         "dir": "incubation",
         "file": "index.html",
         "title": "Incubation | Bisonel Limited",
-        "description": "Products from the Bisonel lab: DiniPro, Prepleau, and Naixien.",
+        "description": "Products from the Bisonel lab: DiniPro and Prepleau.",
         "canonical": "https://bisonel-com.github.io/website/incubation/",
         "nav": "incubation",
         "depth": 1,
@@ -46,7 +46,7 @@ PAGES = {
         "dir": "about",
         "file": "index.html",
         "title": "About | Bisonel Limited",
-        "description": "Bisonel Limited is an IT consultancy registered in the United Kingdom and Nigeria.",
+        "description": "Bisonel Limited is an IT consultancy registered in the United Kingdom and Nigeria, with modernisation strategy and Bisonel Press publishing.",
         "canonical": "https://bisonel-com.github.io/website/about/",
         "nav": "about",
         "depth": 1,
@@ -55,7 +55,7 @@ PAGES = {
         "dir": "contact",
         "file": "index.html",
         "title": "Contact | Bisonel Limited",
-        "description": "Contact Bisonel Limited at hello@bisonel.com.",
+        "description": "Contact Bisonel Limited at hello@bisonel.com, or mbdd@bisonel.com for MbDD book and tool enquiries.",
         "canonical": "https://bisonel-com.github.io/website/contact/",
         "nav": "contact",
         "depth": 1,
@@ -153,7 +153,7 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="hero-brand-label">Bisonel Limited</p>
           <h1 id="hero-title" class="hero-title">Technical leadership for companies that need clarity, not headcount.</h1>
-          <p class="hero-lede">Software consulting, fractional CTO, and AI architecture, product, and delivery for founders and operators who want experienced judgment without a full-time hire.</p>
+          <p class="hero-lede">Software consulting, fractional CTO, AI architecture, product and delivery, and modernisation strategy for founders and operators who want experienced judgment without a full-time hire.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="contact/">Start a conversation</a>
             <a class="btn btn-ghost" href="services/">Explore services</a>
@@ -197,7 +197,7 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
               <text x="468" y="166">Delivery</text>
               <text x="468" y="362">Product</text>
               <text x="260" y="488">AI systems</text>
-              <text x="52" y="362">Advisory</text>
+              <text x="52" y="362">Strategy</text>
               <text x="52" y="166">CTO</text>
             </g>
           </svg>
@@ -209,14 +209,14 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
       <div class="shell">
         <div class="section-intro">
           <p class="eyebrow">What we do</p>
-          <h2 id="home-promise-title">Consulting, fractional CTO, and AI in one practice</h2>
-          <p class="section-lede">One clear engagement model for founders and operators who need technical leadership across architecture, delivery, and AI.</p>
+          <h2 id="home-promise-title">Consulting, leadership, AI, and modernisation in one practice</h2>
+          <p class="section-lede">One clear engagement model for founders and operators who need technical leadership across architecture, delivery, AI, and continuous modernisation.</p>
         </div>
         <ul class="preview-list">
           <li>
             <a class="preview-link" href="services/">
               <span class="preview-name">Services</span>
-              <span class="preview-copy">Software consulting, fractional CTO, and AI architecture, product, and delivery.</span>
+              <span class="preview-copy">Software consulting, fractional CTO, AI, and modernisation strategy grounded in the MbDD framework.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -230,7 +230,7 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
           <li>
             <a class="preview-link" href="incubation/">
               <span class="preview-name">Incubation</span>
-              <span class="preview-copy">Products from the Bisonel lab, including DiniPro, Prepleau, and Naixien.</span>
+              <span class="preview-copy">Products from the Bisonel lab, including DiniPro and Prepleau.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -242,8 +242,8 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
 SERVICES_BODY = """    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Services</p>
-        <h1>Three ways we lead technical work</h1>
-        <p class="page-lede">Outcome-led engagement for teams that need clear judgment across architecture, delivery, and AI.</p>
+        <h1>Four ways we lead technical work</h1>
+        <p class="page-lede">Outcome-led engagement for teams that need clear judgment across architecture, delivery, AI, and modernisation strategy.</p>
       </div>
     </section>
 
@@ -265,8 +265,34 @@ SERVICES_BODY = """    <section class="page-hero">
             <h2>AI</h2>
             <p>AI as a first-class part of consulting and CTO work: systems architecture, product decisions, and delivery that turn models and tooling into reliable capability inside your organisation.</p>
           </article>
+          <article class="service-block">
+            <p class="service-index">04</p>
+            <h2>Modernisation Strategy</h2>
+            <p>Consulting for leaders who need a clear decision framework for continuous technology modernisation. We help you diagnose mode and innovation tax, set priorities, and keep modernisation as an operating discipline rather than a one-off programme.</p>
+          </article>
         </div>
         <p class="section-cta"><a class="btn btn-primary" href="../contact/">Talk about an engagement</a></p>
+      </div>
+    </section>
+
+    <section class="section section-mbdd" aria-labelledby="mbdd-title">
+      <div class="shell">
+        <div class="section-intro">
+          <p class="eyebrow">Framework and tools</p>
+          <h2 id="mbdd-title">MbDD book and MbDD Tool</h2>
+          <p class="section-lede">Modernisation strategy at Bisonel is grounded in the MbDD framework by Fikayo Otun, with a companion diagnostic on mbddbook.com.</p>
+        </div>
+        <div class="mbdd-list">
+          <article class="mbdd-block">
+            <h3><a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer">Modernization by Default, Modernization by Design</a></h3>
+            <p>MbDD is a leadership decision framework for continuous technology modernisation, written by Fikayo Otun and published by Bisonel Press under BISONEL LTD. The book is ready from 1 February 2027.</p>
+          </article>
+          <article class="mbdd-block">
+            <h3><a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer">Mode &amp; Innovation Tax Tool</a></h3>
+            <p>The MbDD Tool is an eight-input diagnostic based on the framework in the book. Access requires a confirmed newsletter subscription and passwordless email sign-in. Downloads on mbddbook.com are likewise restricted to confirmed newsletter subscribers.</p>
+          </article>
+        </div>
+        <p class="mbdd-contact">For MbDD book and tool enquiries, email <a href="mailto:mbdd@bisonel.com">mbdd@bisonel.com</a>.</p>
       </div>
     </section>
 """
@@ -315,7 +341,7 @@ INCUBATION_BODY = """    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Incubation</p>
         <h1>Products from the Bisonel lab</h1>
-        <p class="page-lede">Ventures incubated under Bisonel, spanning professional tools and opportunity networks.</p>
+        <p class="page-lede">Ventures incubated under Bisonel, spanning professional tools and product experiments.</p>
       </div>
     </section>
 
@@ -334,13 +360,6 @@ INCUBATION_BODY = """    <section class="page-hero">
               <span class="incubate-arrow" aria-hidden="true">→</span>
             </a>
           </li>
-          <li>
-            <a class="incubate-link" href="https://naixien.com" target="_blank" rel="noopener noreferrer">
-              <span class="incubate-name">Naixien</span>
-              <span class="incubate-note">The African Business Opportunity Network</span>
-              <span class="incubate-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
         </ul>
       </div>
     </section>
@@ -356,7 +375,8 @@ ABOUT_BODY = """    <section class="page-hero">
     <section class="section section-about">
       <div class="shell about-layout">
         <div class="about-copy">
-          <p>Bisonel Limited is an IT consultancy (SIC 62020) focused on software consulting, fractional CTO leadership, and AI systems work. We partner with founders and operators who need clear technical direction, disciplined delivery, and practical AI capability.</p>
+          <p>Bisonel Limited is an IT consultancy (SIC 62020) focused on software consulting, fractional CTO leadership, AI systems work, and modernisation strategy. We partner with founders and operators who need clear technical direction, disciplined delivery, and practical AI capability.</p>
+          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer">Modernization by Default, Modernization by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
           <p>We keep engagements lean. The goal is better decisions and stronger systems, not process theatre.</p>
           <p>Bisonel is registered in the United Kingdom and Nigeria. The UK company number is 14557664.</p>
           <dl class="about-meta">
@@ -382,7 +402,7 @@ CONTACT_BODY = """    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Contact</p>
         <h1>Tell us what you are building</h1>
-        <p class="page-lede">Share the context, constraints, and what good looks like. We will respond with a clear next step.</p>
+        <p class="page-lede">Share the context, constraints, and what good looks like. We book conversations by email only.</p>
       </div>
     </section>
 
@@ -390,7 +410,8 @@ CONTACT_BODY = """    <section class="page-hero">
       <div class="shell">
         <div class="contact-panel">
           <a class="contact-email" href="mailto:hello@bisonel.com">hello@bisonel.com</a>
-          <p class="contact-note">Prefer email. No forms, portals, or queues.</p>
+          <p class="contact-note">Prefer email. No forms, portals, or scheduling links.</p>
+          <p class="contact-note contact-note-secondary">For MbDD book and tool enquiries, use <a href="mailto:mbdd@bisonel.com">mbdd@bisonel.com</a>.</p>
         </div>
       </div>
     </section>
