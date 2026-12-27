@@ -18,7 +18,7 @@
 
   <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="brand" href="../" aria-label="Bisonel Limited home">
+      <a class="brand" href="../" aria-label="Bisonel Limited home" data-analytics-event="navigation_click" data-analytics-placement="header">
         <img class="brand-logo" src="../assets/logo.png" width="200" height="37" alt="Bisonel">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -27,11 +27,11 @@
         <span aria-hidden="true"></span>
       </button>
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
-        <a href="../services/">Services</a>
-        <a href="../clients/">Clients</a>
-        <a href="../incubation/">Incubation</a>
-        <a href="../about/" aria-current="page">About</a>
-        <a href="../contact/" class="nav-cta">Contact</a>
+        <a href="../services/" data-analytics-event="navigation_click" data-analytics-placement="header">Services</a>
+        <a href="../clients/" data-analytics-event="navigation_click" data-analytics-placement="header">Clients</a>
+        <a href="../incubation/" data-analytics-event="navigation_click" data-analytics-placement="header">Incubation</a>
+        <a href="../about/" aria-current="page" data-analytics-event="navigation_click" data-analytics-placement="header">About</a>
+        <a href="../contact/" class="nav-cta" data-analytics-event="navigation_click" data-analytics-placement="header">Contact</a>
       </nav>
     </div>
   </header>
@@ -48,7 +48,7 @@
       <div class="shell about-layout">
         <div class="about-copy">
           <p>Bisonel Limited is an IT consultancy (SIC 62020) focused on software consulting, fractional CTO leadership, AI systems work, and modernisation strategy. We partner with founders and operators who need clear technical direction, disciplined delivery, and practical AI capability.</p>
-          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer">Modernization by Default, Modernization by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
+          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="book">Modernization by Default, Modernization by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="tool">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
           <p>We keep engagements lean. The goal is better decisions and stronger systems, not process theatre.</p>
           <p>Bisonel is registered in the United Kingdom and Nigeria. The UK company number is 14557664.</p>
           <dl class="about-meta">
@@ -74,10 +74,28 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>Bisonel Limited · Company number 14557664 (UK) · Registered in the United Kingdom and Nigeria</p>
-      <p class="footer-email"><a href="mailto:hello@bisonel.com">hello@bisonel.com</a></p>
+      <p class="footer-email"><a href="mailto:hello@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="footer" data-contact-method="email">hello@bisonel.com</a></p>
+      <p class="footer-legal">
+        <a href="../privacy/" data-analytics-event="navigation_click" data-analytics-placement="footer">Privacy</a>
+        <button class="footer-consent" type="button" data-consent-open>Cookie settings</button>
+      </p>
     </div>
   </footer>
 
+  <div class="consent-banner" data-consent-banner hidden role="dialog" aria-labelledby="consent-title" aria-describedby="consent-copy">
+    <div class="shell consent-inner">
+      <div class="consent-copy">
+        <h2 id="consent-title">Analytics cookies</h2>
+        <p id="consent-copy">We use Google Analytics to understand how this website is used. Analytics cookies are set only if you accept. You can change or withdraw your choice at any time from Cookie settings in the footer. Read the <a href="../privacy/">privacy notice</a>.</p>
+      </div>
+      <div class="consent-actions">
+        <button class="btn btn-consent" type="button" data-consent-reject>Reject analytics</button>
+        <button class="btn btn-consent btn-consent-accept" type="button" data-consent-accept>Accept analytics</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/analytics.js" defer></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>

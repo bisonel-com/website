@@ -60,6 +60,15 @@ PAGES = {
         "nav": "contact",
         "depth": 1,
     },
+    "privacy": {
+        "dir": "privacy",
+        "file": "index.html",
+        "title": "Privacy | Bisonel Ltd",
+        "description": "How Bisonel Ltd uses optional Google Analytics on bisonel.com, including consent, cookies, retention, and how to withdraw.",
+        "canonical": "https://bisonel-com.github.io/website/privacy/",
+        "nav": "",
+        "depth": 1,
+    },
 }
 
 
@@ -79,14 +88,16 @@ def nav_html(p: str, active: str) -> str:
     for href, label, key in items:
         current = ' aria-current="page"' if key == active else ""
         cls = ' class="nav-cta"' if key == "contact" else ""
-        links.append(f'<a href="{p}{href}"{cls}{current}>{label}</a>')
+        links.append(
+            f'<a href="{p}{href}"{cls}{current} data-analytics-event="navigation_click" data-analytics-placement="header">{label}</a>'
+        )
     return "\n        ".join(links)
 
 
 def header_footer(p: str, active: str) -> tuple[str, str]:
     header = f"""  <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="brand" href="{p}" aria-label="Bisonel Limited home">
+      <a class="brand" href="{p}" aria-label="Bisonel Limited home" data-analytics-event="navigation_click" data-analytics-placement="header">
         <img class="brand-logo" src="{p}assets/logo.png" width="200" height="37" alt="Bisonel">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -103,10 +114,29 @@ def header_footer(p: str, active: str) -> tuple[str, str]:
     footer = f"""  <footer class="site-footer">
     <div class="shell footer-inner">
       <p>Bisonel Limited · Company number 14557664 (UK) · Registered in the United Kingdom and Nigeria</p>
-      <p class="footer-email"><a href="mailto:hello@bisonel.com">hello@bisonel.com</a></p>
+      <p class="footer-email"><a href="mailto:hello@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="footer" data-contact-method="email">hello@bisonel.com</a></p>
+      <p class="footer-legal">
+        <a href="{p}privacy/" data-analytics-event="navigation_click" data-analytics-placement="footer">Privacy</a>
+        <button class="footer-consent" type="button" data-consent-open>Cookie settings</button>
+      </p>
     </div>
   </footer>"""
     return header, footer
+
+
+def consent_banner(p: str) -> str:
+    return f"""  <div class="consent-banner" data-consent-banner hidden role="dialog" aria-labelledby="consent-title" aria-describedby="consent-copy">
+    <div class="shell consent-inner">
+      <div class="consent-copy">
+        <h2 id="consent-title">Analytics cookies</h2>
+        <p id="consent-copy">We use Google Analytics to understand how this website is used. Analytics cookies are set only if you accept. You can change or withdraw your choice at any time from Cookie settings in the footer. Read the <a href="{p}privacy/">privacy notice</a>.</p>
+      </div>
+      <div class="consent-actions">
+        <button class="btn btn-consent" type="button" data-consent-reject>Reject analytics</button>
+        <button class="btn btn-consent btn-consent-accept" type="button" data-consent-accept>Accept analytics</button>
+      </div>
+    </div>
+  </div>"""
 
 
 def page_shell(meta: dict, body: str) -> str:
@@ -138,6 +168,9 @@ def page_shell(meta: dict, body: str) -> str:
 
 {footer}
 
+{consent_banner(p)}
+
+  <script src="{p}js/analytics.js" defer></script>
   <script src="{p}js/main.js" defer></script>
 </body>
 </html>
@@ -155,8 +188,8 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
           <h1 id="hero-title" class="hero-title">Technical leadership for companies that need clarity, not headcount.</h1>
           <p class="hero-lede">Software consulting, fractional CTO, AI architecture, product and delivery, and modernisation strategy for founders and operators who want experienced judgment without a full-time hire.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="contact/">Start a conversation</a>
-            <a class="btn btn-ghost" href="services/">Explore services</a>
+            <a class="btn btn-primary" href="contact/" data-analytics-event="consulting_enquiry_click" data-analytics-placement="hero" data-enquiry-type="consulting">Start a conversation</a>
+            <a class="btn btn-ghost" href="services/" data-analytics-event="navigation_click" data-analytics-placement="hero">Explore services</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -214,21 +247,21 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
         </div>
         <ul class="preview-list">
           <li>
-            <a class="preview-link" href="services/">
+            <a class="preview-link" href="services/" data-analytics-event="navigation_click" data-analytics-placement="home_preview">
               <span class="preview-name">Services</span>
               <span class="preview-copy">Software consulting, fractional CTO, AI, and modernisation strategy grounded in the MbDD framework.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
-            <a class="preview-link" href="clients/">
+            <a class="preview-link" href="clients/" data-analytics-event="navigation_click" data-analytics-placement="home_preview">
               <span class="preview-name">Clients</span>
               <span class="preview-copy">Named partnerships across software development consulting and CTO work.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
-            <a class="preview-link" href="incubation/">
+            <a class="preview-link" href="incubation/" data-analytics-event="navigation_click" data-analytics-placement="home_preview">
               <span class="preview-name">Incubation</span>
               <span class="preview-copy">Products from the Bisonel lab, including DiniPro, Prepleau, and Naixien.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
@@ -271,7 +304,7 @@ SERVICES_BODY = """    <section class="page-hero">
             <p>Consulting for leaders who need a clear decision framework for continuous technology modernisation. We help you diagnose mode and innovation tax, set priorities, and keep modernisation as an operating discipline rather than a one-off programme.</p>
           </article>
         </div>
-        <p class="section-cta"><a class="btn btn-primary" href="../contact/">Talk about an engagement</a></p>
+        <p class="section-cta"><a class="btn btn-primary" href="../contact/" data-analytics-event="consulting_enquiry_click" data-analytics-placement="services" data-enquiry-type="consulting">Talk about an engagement</a></p>
       </div>
     </section>
 
@@ -284,15 +317,15 @@ SERVICES_BODY = """    <section class="page-hero">
         </div>
         <div class="mbdd-list">
           <article class="mbdd-block">
-            <h3><a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer">Modernization by Default, Modernization by Design</a></h3>
+            <h3><a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="services" data-resource-type="book">Modernization by Default, Modernization by Design</a></h3>
             <p>MbDD is a leadership decision framework for continuous technology modernisation, written by Fikayo Otun and published by Bisonel Press under BISONEL LTD. The book is ready from 1 February 2027.</p>
           </article>
           <article class="mbdd-block">
-            <h3><a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer">Mode &amp; Innovation Tax Tool</a></h3>
+            <h3><a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="services" data-resource-type="tool">Mode &amp; Innovation Tax Tool</a></h3>
             <p>The MbDD Tool is an eight-input diagnostic based on the framework in the book. Access requires a confirmed newsletter subscription and passwordless email sign-in. Downloads on mbddbook.com are likewise restricted to confirmed newsletter subscribers.</p>
           </article>
         </div>
-        <p class="mbdd-contact">For MbDD book and tool enquiries, email <a href="mailto:mbdd@bisonel.com">mbdd@bisonel.com</a>.</p>
+        <p class="mbdd-contact">For MbDD book and tool enquiries, email <a href="mailto:mbdd@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="services" data-contact-method="email">mbdd@bisonel.com</a>.</p>
       </div>
     </section>
 """
@@ -309,25 +342,25 @@ CLIENTS_BODY = """    <section class="page-hero page-hero-dark">
       <div class="shell">
         <ul class="client-list">
           <li>
-            <a class="client-link" href="https://afrimash.com" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://afrimash.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">Afrimash</span>
               <span class="client-role">Software development consulting</span>
             </a>
           </li>
           <li>
-            <a class="client-link" href="https://ichota.co" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://ichota.co" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">Ichota</span>
               <span class="client-role">Software and product advisory</span>
             </a>
           </li>
           <li>
-            <a class="client-link" href="https://kodobe.com" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://kodobe.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">Kodobe</span>
               <span class="client-role">Software advisory</span>
             </a>
           </li>
           <li>
-            <a class="client-link" href="https://asosconsulting.com" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://asosconsulting.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">ASOS Consulting</span>
               <span class="client-role">CTO and software development consulting</span>
             </a>
@@ -349,19 +382,19 @@ INCUBATION_BODY = """    <section class="page-hero">
       <div class="shell">
         <ul class="incubate-list">
           <li>
-            <a class="incubate-link" href="https://dinipro.com/" target="_blank" rel="noopener noreferrer">
+            <a class="incubate-link" href="https://dinipro.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="incubation">
               <span class="incubate-name">DiniPro</span>
               <span class="incubate-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
-            <a class="incubate-link" href="https://prepleau.com/" target="_blank" rel="noopener noreferrer">
+            <a class="incubate-link" href="https://prepleau.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="incubation">
               <span class="incubate-name">Prepleau</span>
               <span class="incubate-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
-            <a class="incubate-link" href="https://naixien.com" target="_blank" rel="noopener noreferrer">
+            <a class="incubate-link" href="https://naixien.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="incubation">
               <span class="incubate-name">Naixien</span>
               <span class="incubate-note">The African Business Opportunity Network</span>
               <span class="incubate-arrow" aria-hidden="true">→</span>
@@ -383,7 +416,7 @@ ABOUT_BODY = """    <section class="page-hero">
       <div class="shell about-layout">
         <div class="about-copy">
           <p>Bisonel Limited is an IT consultancy (SIC 62020) focused on software consulting, fractional CTO leadership, AI systems work, and modernisation strategy. We partner with founders and operators who need clear technical direction, disciplined delivery, and practical AI capability.</p>
-          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer">Modernization by Default, Modernization by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
+          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="book">Modernization by Default, Modernization by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="tool">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
           <p>We keep engagements lean. The goal is better decisions and stronger systems, not process theatre.</p>
           <p>Bisonel is registered in the United Kingdom and Nigeria. The UK company number is 14557664.</p>
           <dl class="about-meta">
@@ -405,6 +438,44 @@ ABOUT_BODY = """    <section class="page-hero">
     </section>
 """
 
+PRIVACY_BODY = """    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Privacy</p>
+        <h1>Privacy notice</h1>
+        <p class="page-lede">This notice explains how bisonel.com uses optional analytics cookies. It does not cover other Bisonel services.</p>
+      </div>
+    </section>
+
+    <section class="section section-privacy">
+      <div class="shell privacy-copy">
+        <h2>Who we are</h2>
+        <p>This website is operated by Bisonel Ltd, company number 14557664. The Information Commissioner's Office registration reference is ZC271129. For privacy questions, email <a href="mailto:hello@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="privacy" data-contact-method="email">hello@bisonel.com</a>.</p>
+
+        <h2>Lawful basis</h2>
+        <p>We use Google Analytics only with your consent. Analytics is optional. You can use the website if you reject analytics, and you can change or withdraw consent later from Cookie settings in the footer.</p>
+
+        <h2>What we collect</h2>
+        <p>If you accept analytics, we collect information about how the website is used. This includes pages viewed, scrolling, time spent on a visible page, and clicks on navigation, contact, consulting enquiry, book, and outbound links. We send fixed labels such as the part of the page where a click happened. We do not send email addresses, names, form contents, or other personal details to Google Analytics. bisonel.com has no enquiry form, so analytics does not record a submitted enquiry.</p>
+        <p>Page addresses, referring pages, and link destinations are sent without query strings or fragments.</p>
+
+        <h2>Google as provider</h2>
+        <p>Google Ireland Limited and Google LLC provide Google Analytics. Google processes analytics data on our behalf so we can understand website use. Advertising storage, advertising user data, advertising personalisation, Google signals, and advertising personalisation signals are switched off. We do not send a user identifier.</p>
+
+        <h2>Cookies and similar storage</h2>
+        <p>If you accept analytics, Google Analytics may set cookies such as _ga to distinguish visits. We also store your analytics choice in the browser for six months so we do not ask on every page. That choice is kept separately from any other consent. If you reject analytics, we do not load Google Analytics and we do not set analytics cookies.</p>
+
+        <h2>Retention</h2>
+        <p>Google Analytics event data for this website is retained for two months. User-level data is retained for fourteen months. The user-level retention period resets when a visitor returns, according to the current Google Analytics property settings. Your consent choice is stored in your browser for six months, after which we ask again.</p>
+
+        <h2>International transfers</h2>
+        <p>Google may process analytics data outside the United Kingdom, including in the United States. Google uses contractual and other safeguards for those transfers.</p>
+
+        <h2>How to withdraw consent</h2>
+        <p>Use Cookie settings in the footer to reopen the analytics choice. If you reject analytics after previously accepting, we stop collection and delete analytics cookies from this website. You can also contact us at <a href="mailto:hello@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="privacy" data-contact-method="email">hello@bisonel.com</a> or complain to the Information Commissioner's Office.</p>
+      </div>
+    </section>
+"""
+
 CONTACT_BODY = """    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Contact</p>
@@ -416,9 +487,9 @@ CONTACT_BODY = """    <section class="page-hero">
     <section class="section section-contact">
       <div class="shell">
         <div class="contact-panel">
-          <a class="contact-email" href="mailto:hello@bisonel.com">hello@bisonel.com</a>
+          <a class="contact-email" href="mailto:hello@bisonel.com" data-analytics-event="consulting_enquiry_click" data-analytics-placement="contact" data-enquiry-type="consulting" data-contact-method="email">hello@bisonel.com</a>
           <p class="contact-note">Prefer email. No forms, portals, or scheduling links.</p>
-          <p class="contact-note contact-note-secondary">For MbDD book and tool enquiries, use <a href="mailto:mbdd@bisonel.com">mbdd@bisonel.com</a>.</p>
+          <p class="contact-note contact-note-secondary">For MbDD book and tool enquiries, use <a href="mailto:mbdd@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="contact" data-contact-method="email">mbdd@bisonel.com</a>.</p>
         </div>
       </div>
     </section>
@@ -431,6 +502,7 @@ BODIES = {
     "incubation": INCUBATION_BODY,
     "about": ABOUT_BODY,
     "contact": CONTACT_BODY,
+    "privacy": PRIVACY_BODY,
 }
 
 
