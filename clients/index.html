@@ -18,7 +18,7 @@
 
   <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="brand" href="../" aria-label="Bisonel Limited home">
+      <a class="brand" href="../" aria-label="Bisonel Limited home" data-analytics-event="navigation_click" data-analytics-placement="header">
         <img class="brand-logo" src="../assets/logo.png" width="200" height="37" alt="Bisonel">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -27,11 +27,11 @@
         <span aria-hidden="true"></span>
       </button>
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
-        <a href="../services/">Services</a>
-        <a href="../clients/" aria-current="page">Clients</a>
-        <a href="../incubation/">Incubation</a>
-        <a href="../about/">About</a>
-        <a href="../contact/" class="nav-cta">Contact</a>
+        <a href="../services/" data-analytics-event="navigation_click" data-analytics-placement="header">Services</a>
+        <a href="../clients/" aria-current="page" data-analytics-event="navigation_click" data-analytics-placement="header">Clients</a>
+        <a href="../incubation/" data-analytics-event="navigation_click" data-analytics-placement="header">Incubation</a>
+        <a href="../about/" data-analytics-event="navigation_click" data-analytics-placement="header">About</a>
+        <a href="../contact/" class="nav-cta" data-analytics-event="navigation_click" data-analytics-placement="header">Contact</a>
       </nav>
     </div>
   </header>
@@ -49,25 +49,25 @@
       <div class="shell">
         <ul class="client-list">
           <li>
-            <a class="client-link" href="https://afrimash.com" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://afrimash.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">Afrimash</span>
               <span class="client-role">Software development consulting</span>
             </a>
           </li>
           <li>
-            <a class="client-link" href="https://ichota.co" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://ichota.co" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">Ichota</span>
               <span class="client-role">Software and product advisory</span>
             </a>
           </li>
           <li>
-            <a class="client-link" href="https://kodobe.com" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://kodobe.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">Kodobe</span>
               <span class="client-role">Software advisory</span>
             </a>
           </li>
           <li>
-            <a class="client-link" href="https://asosconsulting.com" target="_blank" rel="noopener noreferrer">
+            <a class="client-link" href="https://asosconsulting.com" target="_blank" rel="noopener noreferrer" data-analytics-event="outbound_click" data-analytics-placement="clients">
               <span class="client-name">ASOS Consulting</span>
               <span class="client-role">CTO and software development consulting</span>
             </a>
@@ -81,10 +81,28 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>Bisonel Limited · Company number 14557664 (UK) · Registered in the United Kingdom and Nigeria</p>
-      <p class="footer-email"><a href="mailto:hello@bisonel.com">hello@bisonel.com</a></p>
+      <p class="footer-email"><a href="mailto:hello@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="footer" data-contact-method="email">hello@bisonel.com</a></p>
+      <p class="footer-legal">
+        <a href="../privacy/" data-analytics-event="navigation_click" data-analytics-placement="footer">Privacy</a>
+        <button class="footer-consent" type="button" data-consent-open>Cookie settings</button>
+      </p>
     </div>
   </footer>
 
+  <div class="consent-banner" data-consent-banner hidden role="dialog" aria-labelledby="consent-title" aria-describedby="consent-copy">
+    <div class="shell consent-inner">
+      <div class="consent-copy">
+        <h2 id="consent-title">Analytics cookies</h2>
+        <p id="consent-copy">We use Google Analytics to understand how this website is used. Analytics cookies are set only if you accept. You can change or withdraw your choice at any time from Cookie settings in the footer. Read the <a href="../privacy/">privacy notice</a>.</p>
+      </div>
+      <div class="consent-actions">
+        <button class="btn btn-consent" type="button" data-consent-reject>Reject analytics</button>
+        <button class="btn btn-consent btn-consent-accept" type="button" data-consent-accept>Accept analytics</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/analytics.js" defer></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>

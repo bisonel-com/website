@@ -18,7 +18,7 @@
 
   <header class="site-header" data-header>
     <div class="shell header-inner">
-      <a class="brand" href="" aria-label="Bisonel Limited home">
+      <a class="brand" href="" aria-label="Bisonel Limited home" data-analytics-event="navigation_click" data-analytics-placement="header">
         <img class="brand-logo" src="assets/logo.png" width="200" height="37" alt="Bisonel">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -27,11 +27,11 @@
         <span aria-hidden="true"></span>
       </button>
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
-        <a href="services/">Services</a>
-        <a href="clients/">Clients</a>
-        <a href="incubation/">Incubation</a>
-        <a href="about/">About</a>
-        <a href="contact/" class="nav-cta">Contact</a>
+        <a href="services/" data-analytics-event="navigation_click" data-analytics-placement="header">Services</a>
+        <a href="clients/" data-analytics-event="navigation_click" data-analytics-placement="header">Clients</a>
+        <a href="incubation/" data-analytics-event="navigation_click" data-analytics-placement="header">Incubation</a>
+        <a href="about/" data-analytics-event="navigation_click" data-analytics-placement="header">About</a>
+        <a href="contact/" class="nav-cta" data-analytics-event="navigation_click" data-analytics-placement="header">Contact</a>
       </nav>
     </div>
   </header>
@@ -48,8 +48,8 @@
           <h1 id="hero-title" class="hero-title">Technical leadership for companies that need clarity, not headcount.</h1>
           <p class="hero-lede">Software consulting, fractional CTO, AI architecture, product and delivery, and modernisation strategy for founders and operators who want experienced judgment without a full-time hire.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="contact/">Start a conversation</a>
-            <a class="btn btn-ghost" href="services/">Explore services</a>
+            <a class="btn btn-primary" href="contact/" data-analytics-event="consulting_enquiry_click" data-analytics-placement="hero" data-enquiry-type="consulting">Start a conversation</a>
+            <a class="btn btn-ghost" href="services/" data-analytics-event="navigation_click" data-analytics-placement="hero">Explore services</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -107,21 +107,21 @@
         </div>
         <ul class="preview-list">
           <li>
-            <a class="preview-link" href="services/">
+            <a class="preview-link" href="services/" data-analytics-event="navigation_click" data-analytics-placement="home_preview">
               <span class="preview-name">Services</span>
               <span class="preview-copy">Software consulting, fractional CTO, AI, and modernisation strategy grounded in the MbDD framework.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
-            <a class="preview-link" href="clients/">
+            <a class="preview-link" href="clients/" data-analytics-event="navigation_click" data-analytics-placement="home_preview">
               <span class="preview-name">Clients</span>
               <span class="preview-copy">Named partnerships across software development consulting and CTO work.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
             </a>
           </li>
           <li>
-            <a class="preview-link" href="incubation/">
+            <a class="preview-link" href="incubation/" data-analytics-event="navigation_click" data-analytics-placement="home_preview">
               <span class="preview-name">Incubation</span>
               <span class="preview-copy">Products from the Bisonel lab, including DiniPro, Prepleau, and Naixien.</span>
               <span class="preview-arrow" aria-hidden="true">→</span>
@@ -136,10 +136,28 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>Bisonel Limited · Company number 14557664 (UK) · Registered in the United Kingdom and Nigeria</p>
-      <p class="footer-email"><a href="mailto:hello@bisonel.com">hello@bisonel.com</a></p>
+      <p class="footer-email"><a href="mailto:hello@bisonel.com" data-analytics-event="contact_click" data-analytics-placement="footer" data-contact-method="email">hello@bisonel.com</a></p>
+      <p class="footer-legal">
+        <a href="privacy/" data-analytics-event="navigation_click" data-analytics-placement="footer">Privacy</a>
+        <button class="footer-consent" type="button" data-consent-open>Cookie settings</button>
+      </p>
     </div>
   </footer>
 
+  <div class="consent-banner" data-consent-banner hidden role="dialog" aria-labelledby="consent-title" aria-describedby="consent-copy">
+    <div class="shell consent-inner">
+      <div class="consent-copy">
+        <h2 id="consent-title">Analytics cookies</h2>
+        <p id="consent-copy">We use Google Analytics to understand how this website is used. Analytics cookies are set only if you accept. You can change or withdraw your choice at any time from Cookie settings in the footer. Read the <a href="privacy/">privacy notice</a>.</p>
+      </div>
+      <div class="consent-actions">
+        <button class="btn btn-consent" type="button" data-consent-reject>Reject analytics</button>
+        <button class="btn btn-consent btn-consent-accept" type="button" data-consent-accept>Accept analytics</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/analytics.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -18,6 +18,7 @@ Pages:
 - `/incubation/`
 - `/about/`
 - `/contact/`
+- `/privacy/`
 
 Relative asset and nav paths work from the project Pages base path `/website/`.
 
@@ -39,6 +40,16 @@ python3 -m http.server 8080
 ```
 
 Then visit `http://localhost:8080`.
+
+Google Analytics loads only on `bisonel.com` and `www.bisonel.com`, and only after a visitor accepts analytics cookies.
+
+## Tests
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
 
 ## Enable GitHub Pages
 
