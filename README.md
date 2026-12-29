@@ -28,6 +28,16 @@ Shared header, nav, and footer are assembled by `scripts/build_pages.py`. Re-run
 python3 scripts/build_pages.py
 ```
 
+### MbDD book store link
+
+The Services and About pages show an **Order now** control for the MbDD book. Set the store URL in one place:
+
+1. Edit `MBDD_BOOK_STORE_URL` near the top of `scripts/build_pages.py`.
+2. Leave it as an empty string until the real store URL is ready. The button stays visible, disabled, and does nothing.
+3. When you have the URL, set `MBDD_BOOK_STORE_URL` to the full `https://` link, then re-run `python3 scripts/build_pages.py`. The control becomes an active link that opens the store and records `book_purchase_click` analytics.
+
+Do not invent or placeholder store URLs. Keep the existing links to [mbddbook.com](https://mbddbook.com/) and the MbDD Tool.
+
 ## Brand assets
 
 - `assets/logo.png`: BISONEL wordmark (header)

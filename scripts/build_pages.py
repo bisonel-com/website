@@ -5,6 +5,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# MbDD book store URL. Leave empty until the real store link is ready; the
+# "Order now" control stays visible but disabled. Set a full https URL here
+# (for example an Amazon product page), then re-run this script.
+MBDD_BOOK_STORE_URL = ""
+
 PAGES = {
     "home": {
         "dir": "",
@@ -74,6 +79,22 @@ PAGES = {
 
 def prefix(depth: int) -> str:
     return "" if depth == 0 else "../" * depth
+
+
+def mbdd_order_now(placement: str) -> str:
+    """Render the MbDD book Order now control from MBDD_BOOK_STORE_URL."""
+    url = MBDD_BOOK_STORE_URL.strip()
+    if url:
+        return (
+            f'<a class="btn btn-primary mbdd-order" href="{url}" target="_blank" '
+            f'rel="noopener noreferrer" data-book-purchase '
+            f'data-analytics-placement="{placement}" data-resource-type="book">'
+            f"Order now</a>"
+        )
+    return (
+        '<button class="btn btn-primary mbdd-order" type="button" disabled '
+        'aria-disabled="true">Order now</button>'
+    )
 
 
 def nav_html(p: str, active: str) -> str:
@@ -272,7 +293,7 @@ HOME_BODY = """    <section class="hero" aria-labelledby="hero-title">
     </section>
 """
 
-SERVICES_BODY = """    <section class="page-hero">
+SERVICES_BODY = f"""    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">Services</p>
         <h1>Four ways we lead technical work</h1>
@@ -317,8 +338,9 @@ SERVICES_BODY = """    <section class="page-hero">
         </div>
         <div class="mbdd-list">
           <article class="mbdd-block">
-            <h3><a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="services" data-resource-type="book">Modernization by Default, Modernization by Design</a></h3>
-            <p>MbDD is a leadership decision framework for continuous technology modernisation, written by Fikayo Otun and published by Bisonel Press under BISONEL LTD. The book is ready from 1 February 2027.</p>
+            <h3><a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="services" data-resource-type="book">Modernisation by Default, Modernisation by Design</a></h3>
+            <p>MbDD is a leadership decision framework for continuous technology modernisation, written by Fikayo Otun and published by Bisonel Press under BISONEL LTD. Available from 1 January 2027.</p>
+            <p class="mbdd-actions">{mbdd_order_now("services")}</p>
           </article>
           <article class="mbdd-block">
             <h3><a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="services" data-resource-type="tool">Mode &amp; Innovation Tax Tool</a></h3>
@@ -405,7 +427,7 @@ INCUBATION_BODY = """    <section class="page-hero">
     </section>
 """
 
-ABOUT_BODY = """    <section class="page-hero">
+ABOUT_BODY = f"""    <section class="page-hero">
       <div class="shell">
         <p class="eyebrow">About</p>
         <h1>A consultancy built for clear technical judgment</h1>
@@ -416,7 +438,8 @@ ABOUT_BODY = """    <section class="page-hero">
       <div class="shell about-layout">
         <div class="about-copy">
           <p>Bisonel Limited is an IT consultancy (SIC 62020) focused on software consulting, fractional CTO leadership, AI systems work, and modernisation strategy. We partner with founders and operators who need clear technical direction, disciplined delivery, and practical AI capability.</p>
-          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="book">Modernization by Default, Modernization by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="tool">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
+          <p>Through Bisonel Press, BISONEL LTD publishes <a href="https://mbddbook.com/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="book">Modernisation by Default, Modernisation by Design</a> (MbDD) by Fikayo Otun, a leadership decision framework for continuous technology modernisation. Available from 1 January 2027. The companion <a href="https://mbddbook.com/tool/" target="_blank" rel="noopener noreferrer" data-analytics-event="book_resource_click" data-analytics-placement="about" data-resource-type="tool">Mode &amp; Innovation Tax Tool</a> (MbDD Tool) is available on mbddbook.com.</p>
+          <p class="mbdd-actions">{mbdd_order_now("about")}</p>
           <p>We keep engagements lean. The goal is better decisions and stronger systems, not process theatre.</p>
           <p>Bisonel is registered in the United Kingdom and Nigeria. The UK company number is 14557664.</p>
           <dl class="about-meta">
