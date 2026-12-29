@@ -597,8 +597,13 @@ a:hover {
   color: var(--text-muted);
 }
 
-.mbdd-actions {
-  margin: 1.1rem 0 0;
+.mbdd-block .mbdd-actions,
+.about-copy .mbdd-actions {
+  margin: 1.35rem 0 0;
+}
+
+.about-copy .mbdd-actions {
+  margin-bottom: 1.25rem;
 }
 
 .mbdd-order:disabled,
@@ -614,10 +619,6 @@ a:hover {
   background: var(--brand);
   color: #fff;
   transform: none;
-}
-
-.about-copy .mbdd-actions {
-  margin: 0.35rem 0 1.25rem;
 }
 
 .mbdd-contact {
