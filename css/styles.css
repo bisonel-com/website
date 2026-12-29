@@ -597,6 +597,30 @@ a:hover {
   color: var(--text-muted);
 }
 
+.mbdd-block .mbdd-actions,
+.about-copy .mbdd-actions {
+  margin: 1.75rem 0 0;
+}
+
+.about-copy .mbdd-actions {
+  margin-bottom: 1.25rem;
+}
+
+.mbdd-order:disabled,
+.mbdd-order[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  pointer-events: none;
+}
+
+.mbdd-order:disabled:hover,
+.mbdd-order[aria-disabled="true"]:hover {
+  background: var(--brand);
+  color: #fff;
+  transform: none;
+}
+
 .mbdd-contact {
   margin: 2rem 0 0;
   color: var(--text-muted);
